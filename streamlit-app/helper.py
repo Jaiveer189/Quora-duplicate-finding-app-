@@ -4,9 +4,14 @@ import distance
 from fuzzywuzzy import fuzz
 import pickle
 import numpy as np
+import os
+import pickle
 
-cv = pickle.load(open('cv.pkl','rb'))
+# This finds the directory where helper.py is located
+current_dir = os.path.dirname(__file__)
+file_path = os.path.join(current_dir, 'cv.pkl')
 
+cv = pickle.load(open(file_path, 'rb'))
 
 def test_common_words(q1,q2):
     w1 = set(map(lambda word: word.lower().strip(), q1.split(" ")))
